@@ -2,20 +2,30 @@
 
 int main(void)
 {
-    int x[3][3];
-    int *p = &x[0][0];
-    int a, b;
-    for (a = 0; a < 9; a++)
+    int matrix[3][3];
+
+    /*3×3行列のデータを読み込む*/
+    for (int row = 0; row < 3; row++)
     {
-        scanf("%d", p + a);
-    }
-    for (a = 0; a < 3; a++)
-    {
-        for (b = 0; b < 3; b++)
+        for (int col = 0; col < 3; col++)
         {
-            printf("%d", *(p + b * 3 + a));
-            if (b < 2) printf(" ");
+        scanf("%d", &matrix[row][col]);
         }
+    }
+
+    /*行列を列優先で表示する*/
+    for (int col = 0; col < 3; col++)
+    {
+        for (int row = 0; row < 3; row++)
+        {
+            printf("%d", matrix[row][col]);
+            
+            if (row < 2)
+            {
+                printf(" ");
+            }
+        }
+        
         printf("\n");
     }
     return 0;
